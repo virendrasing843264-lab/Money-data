@@ -1,0 +1,6 @@
+{
+  "name": "Money Data",
+  "description": "Modern personal finance, daily kharcha, udhaar tracking, category budgets, savings goals, and cloud-synced financial reporting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

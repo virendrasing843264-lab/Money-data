@@ -1,0 +1,372 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user settings, currency preference, custom categories, and local PIN hash for Money Data.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the user."
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["INR", "USD", "EUR", "GBP", "AED", "SGD", "JPY"],
+          "maxLength": 5,
+          "description": "Active display currency code."
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark"],
+          "maxLength": 10,
+          "description": "UI color theme preference."
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "hinglish"],
+          "maxLength": 12,
+          "description": "Display terminology mode (English or Hinglish)."
+        },
+        "monthlyBudgetCap": {
+          "type": "number",
+          "description": "Overall monthly spending budget limit."
+        },
+        "customCategories": {
+          "type": "array",
+          "description": "User-defined custom categories (max 20)."
+        },
+        "pinHash": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "SHA-256 hex digest of optional 4-digit App Lock PIN."
+        },
+        "biometricEnabled": {
+          "type": "boolean",
+          "description": "Whether WebAuthn biometric unlock is enabled."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "currency",
+        "theme",
+        "language",
+        "monthlyBudgetCap",
+        "customCategories",
+        "biometricEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Individual income or expense (kharcha) ledger entry.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner user UID."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["income", "expense"],
+          "maxLength": 16,
+          "description": "Transaction direction."
+        },
+        "amount": {
+          "type": "number",
+          "description": "Positive monetary value."
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48,
+          "description": "Expense or income category name."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["UPI", "Cash", "Card", "Bank Transfer", "Wallet"],
+          "maxLength": 24,
+          "description": "Mode of payment."
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "Optional transaction description."
+        },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 32,
+          "description": "ISO date-time string for the transaction."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "userId",
+        "type",
+        "amount",
+        "category",
+        "paymentMethod",
+        "note",
+        "date",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UdhaarEntry": {
+      "title": "UdhaarEntry",
+      "description": "Lending and borrowing tracker entry with payment reminders.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner user UID."
+        },
+        "personName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Name of friend, family member, or contact."
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 24,
+          "description": "Optional contact phone number."
+        },
+        "direction": {
+          "type": "string",
+          "enum": ["lent", "borrowed"],
+          "maxLength": 16,
+          "description": "Whether money was lent (receivable) or borrowed (payable)."
+        },
+        "amount": {
+          "type": "number",
+          "description": "Total principal amount."
+        },
+        "paidAmount": {
+          "type": "number",
+          "description": "Amount repaid or settled so far."
+        },
+        "dueDate": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "Target repayment date (YYYY-MM-DD)."
+        },
+        "reminderEnabled": {
+          "type": "boolean",
+          "description": "Whether due-date reminders are enabled."
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "Optional note about the loan or udhaar."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "settled"],
+          "maxLength": 16,
+          "description": "Settlement status (settled is terminal)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "userId",
+        "personName",
+        "phone",
+        "direction",
+        "amount",
+        "paidAmount",
+        "dueDate",
+        "reminderEnabled",
+        "note",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BudgetLimit": {
+      "title": "BudgetLimit",
+      "description": "Monthly category spending limit and 80%/100% alert preferences.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner user UID."
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48,
+          "description": "Expense category governed by this budget."
+        },
+        "monthlyLimit": {
+          "type": "number",
+          "description": "Maximum allowed monthly spending for the category."
+        },
+        "monthKey": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^\\d{4}-\\d{2}$",
+          "description": "Target month in YYYY-MM format."
+        },
+        "alertAt80": {
+          "type": "boolean",
+          "description": "Trigger warning alert at 80% utilization."
+        },
+        "alertAt100": {
+          "type": "boolean",
+          "description": "Trigger exceeded alert at 100% utilization."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "userId",
+        "category",
+        "monthlyLimit",
+        "monthKey",
+        "alertAt80",
+        "alertAt100",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SavingsGoal": {
+      "title": "SavingsGoal",
+      "description": "Financial savings goal with target amount and contribution progress.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner user UID."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Goal title (e.g., Emergency Fund, New Phone)."
+        },
+        "targetAmount": {
+          "type": "number",
+          "description": "Target savings amount."
+        },
+        "currentAmount": {
+          "type": "number",
+          "description": "Current accumulated savings amount."
+        },
+        "targetDate": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "Target completion date (YYYY-MM-DD)."
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Goal category label."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "completed"],
+          "maxLength": 16,
+          "description": "Goal lifecycle status (completed is terminal)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "targetAmount",
+        "currentAmount",
+        "targetDate",
+        "category",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile and preferences document."
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "User's private income and expense transactions subcollection."
+    },
+    "/users/{userId}/udhaar/{udhaarId}": {
+      "schema": { "$ref": "#/entities/UdhaarEntry" },
+      "description": "User's private lending and borrowing (Udhaar) tracker subcollection."
+    },
+    "/users/{userId}/budgets/{budgetId}": {
+      "schema": { "$ref": "#/entities/BudgetLimit" },
+      "description": "User's private monthly category budget limits subcollection."
+    },
+    "/users/{userId}/goals/{goalId}": {
+      "schema": { "$ref": "#/entities/SavingsGoal" },
+      "description": "User's private financial savings goals subcollection."
+    }
+  }
+}
